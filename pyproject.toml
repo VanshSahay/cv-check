@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-check"
+version = "0.1.0"
+description = "Checks KIET CyberVidya attendance daily and alerts when marked absent"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Vansh Sahay" }]
+keywords = ["attendance", "kiet", "cybervidya", "college", "notifications", "otp"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.31",
+    "pycryptodome>=3.19",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+cv-check = "cybervidya_checker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cybervidya_checker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

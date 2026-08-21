@@ -1,0 +1,19 @@
+{
+  "username": "YOUR_ROLL_NUMBER",
+  "password": "YOUR_PASSWORD",
+  "api_base": "https://kiet.cybervidya.net/api",
+  "imap_host": "imap.gmail.com",
+  "imap_user": "you@kiet.edu",
+  "imap_app_password": "",
+  "gmail_client_secret": "gmail_client_secret.json",
+  "gmail_token": "gmail_token.json",
+  "notify_macos": true,
+  "notify_all_clear": false,
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "notify_email_to": "",
+  "smtp_host": "smtp.gmail.com",
+  "smtp_user": "you@kiet.edu",
+  "smtp_app_password": "",
+  "student_id": 0
+}
