@@ -1,0 +1,238 @@
+{
+  "data": {
+    "fullName": "Test Student",
+    "firstName": "Test",
+    "middleName": null,
+    "lastName": "Student",
+    "registrationNumber": "202400000000000",
+    "rollNumber": "2400000000000",
+    "sectionName": "C",
+    "branchShortName": "IT",
+    "degreeName": "Bachelor of Technology",
+    "semesterName": "V",
+    "admissionBatchName": "2024-2028",
+    "academicSessionName": "2026-2027 Odd",
+    "degreeBranchSemesterName": "Bachelor of Technology - IT - V",
+    "totalComponent": 10,
+    "facultyScopeName": "GENERAL",
+    "schoolName": "GENERAL",
+    "isSchoolEnable": false,
+    "isFacultyScopeEnable": false,
+    "attendanceCourseComponentInfoList": [
+      {
+        "courseName": "Aptitude - 3",
+        "courseId": 649,
+        "courseCode": "HS203L",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "THEORY",
+            "courseVariant": "HS203L-Bachelor of Technology-HS203L -2026-2027 Odd-IT-C",
+            "numberOfPeriods": 4.0,
+            "numberOfPresent": 2.0,
+            "presentPercentage": 50.0,
+            "presentPercentageWith": "50%",
+            "courseComponentId": 662,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Computer Vision & Digital Image Processing",
+        "courseId": 599,
+        "courseCode": "IT208B",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "BLENDED",
+            "courseVariant": "IT208B-Bachelor of Technology-IT208B-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 7.0,
+            "numberOfPresent": 4.0,
+            "presentPercentage": 57.0,
+            "presentPercentageWith": "57%",
+            "courseComponentId": 612,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "DevOps Engineering",
+        "courseId": 636,
+        "courseCode": "IT317E",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "BLENDED",
+            "courseVariant": "IT317E-Bachelor of Technology-IT317E-2026-2027 Odd-A+B+C",
+            "numberOfPeriods": 6.0,
+            "numberOfPresent": 6.0,
+            "presentPercentage": 100.0,
+            "presentPercentageWith": "100%",
+            "courseComponentId": 649,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Principles of Quantum Computing",
+        "courseId": 598,
+        "courseCode": "IT207B",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "BLENDED",
+            "courseVariant": "IT207B-Bachelor of Technology-IT207B-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 5.0,
+            "numberOfPresent": 0.0,
+            "presentPercentage": 0.0,
+            "presentPercentageWith": "0%",
+            "courseComponentId": 611,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Problem Solving Lab-1",
+        "courseId": 651,
+        "courseCode": "CS313P",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "PRACTICAL",
+            "courseVariant": "CS313P-Bachelor of Technology-CS313P -2026-2027 Odd-IT-C",
+            "numberOfPeriods": 6.0,
+            "numberOfPresent": 1.0,
+            "presentPercentage": 17.0,
+            "presentPercentageWith": "17%",
+            "courseComponentId": 664,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Project Internship",
+        "courseId": 652,
+        "courseCode": "IT304P",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "PROJECT",
+            "courseVariant": "IT304P-Bachelor of Technology-IT304P -2026-2027 Odd-IT-C",
+            "numberOfPeriods": 4.0,
+            "numberOfPresent": 2.0,
+            "presentPercentage": 50.0,
+            "presentPercentageWith": "50%",
+            "courseComponentId": 665,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Soft Skills for Employability - 1",
+        "courseId": 653,
+        "courseCode": "HS204L",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "THEORY",
+            "courseVariant": "HS204L-Bachelor of Technology-HS204L-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 3.0,
+            "numberOfPresent": 2.0,
+            "presentPercentage": 67.0,
+            "presentPercentageWith": "67%",
+            "courseComponentId": 666,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Software Engineering and Design Principles",
+        "courseId": 594,
+        "courseCode": "CS311L",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "THEORY",
+            "courseVariant": "CS311L-Bachelor of Technology-CS311L-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 5.0,
+            "numberOfPresent": 2.0,
+            "presentPercentage": 40.0,
+            "presentPercentageWith": "40%",
+            "courseComponentId": 607,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Software Engineering and Design Principles Lab",
+        "courseId": 650,
+        "courseCode": "CS311P",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "PRACTICAL",
+            "courseVariant": "CS311P-Bachelor of Technology-CS311P-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 2.0,
+            "numberOfPresent": 2.0,
+            "presentPercentage": 100.0,
+            "presentPercentageWith": "100%",
+            "courseComponentId": 663,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      },
+      {
+        "courseName": "Theory of Computation",
+        "courseId": 589,
+        "courseCode": "CS310L",
+        "attendanceCourseComponentNameInfoList": [
+          {
+            "componentName": "THEORY",
+            "courseVariant": "CS310L-Bachelor of Technology-CS310L-2026-2027 Odd-IT-C",
+            "numberOfPeriods": 5.0,
+            "numberOfPresent": 4.0,
+            "presentPercentage": 80.0,
+            "presentPercentageWith": "80%",
+            "courseComponentId": 602,
+            "courseRegisterDate": "2026-08-01",
+            "courseAttendanceDate": null,
+            "strCourseRegisterDate": null,
+            "attendanceAdjusted": null,
+            "numberOfExtraAttendance": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "timeStamp": "2026.08.20.16.49.10",
+  "message": "Course Component Attendance fetched successfully",
+  "version": "VER 2.0",
+  "reload": false
+}
