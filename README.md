@@ -89,6 +89,8 @@ cv-check check              # login (if needed) + check today + notify
 cv-check check --no-notify  # dry run
 cv-check check --dump       # save raw API responses (debugging)
 cv-check check --otp 123456 # supply OTP manually
+cv-check check --days-ago 1 # yesterday's report
+cv-check check --date 2026-08-27  # any specific date
 cv-check today              # cached session only
 cv-check watch              # background watcher (see below)
 cv-check --version
@@ -130,7 +132,7 @@ Prefer the old one-shot daily run instead? `./scripts/install_launchd.sh [HH:MM]
 
 ```bash
 .venv/bin/pip install -e '.[dev]'   # pytest
-.venv/bin/python -m pytest          # 25 offline tests (crypto vectors, OTP parsing, fixtures)
+.venv/bin/python -m pytest          # 31 offline tests (crypto vectors, OTP parsing, fixtures)
 ```
 
 Structure:

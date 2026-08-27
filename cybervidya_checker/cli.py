@@ -5,6 +5,8 @@ Usage:
   cv-check check --no-notify  # dry run
   cv-check check --dump       # save raw API responses (debugging)
   cv-check check --otp 123456 # supply the OTP manually
+  cv-check check --days-ago 1 # yesterday's report
+  cv-check check --date 2026-08-27
   cv-check verify-login       # just test auth, print session info
   cv-check today              # cached session only (no login)
   cv-check watch              # background watcher (see scripts/install_watch_launchd.sh)
@@ -18,7 +20,7 @@ import argparse
 import logging
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 
 from . import __version__
 from .api import ApiClient, ApiError, UnauthorizedError
@@ -62,8 +64,22 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     ap.add_argument("--otp", help="supply the OTP manually instead of reading email")
     ap.add_argument("--interval", type=int, default=10, metavar="MIN",
                     help="watch: poll interval in minutes (default 10)")
+    ap.add_argument("--date", metavar="YYYY-MM-DD",
+                    help="check/today: report for this date instead of today")
+    ap.add_argument("--days-ago", type=int, default=0, metavar="N",
+                    help="check/today: report N days back from today")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return ap.parse_args(argv)
+
+
+def _resolve_day(args: argparse.Namespace) -> date:
+    """The day to report on: --date takes precedence, else today minus --days-ago."""
+    if args.date:
+        try:
+            return date.fromisoformat(args.date)
+        except ValueError:
+            raise ValueError(f"--date must be YYYY-MM-DD, got {args.date!r}")
+    return date.today() - timedelta(days=args.days_ago)
 
 
 def _get_session(cfg: Config, force_login: bool, otp: str | None, verbose: bool):
@@ -79,11 +95,12 @@ def _get_session(cfg: Config, force_login: bool, otp: str | None, verbose: bool)
 
 def _print_report(report: DayReport) -> None:
     today = report.day
+    label = "Today" if today == date.today() else f"Report for {today.isoformat()}"
     if report.is_empty:
-        print(f"No lectures found for {today.isoformat()} — no class today.")
+        print(f"No lectures found for {today.isoformat()} — no class that day.")
         return
     absent, present, unmarked = report.absent, report.present, report.unmarked
-    print(f"Today {today.isoformat()} ({today.strftime('%A')}): "
+    print(f"{label} ({today.strftime('%A')}): "
           f"{len(present)} present, {len(absent)} absent, {len(unmarked)} not marked yet")
     for l in sorted(present, key=lambda x: x.time_slot):
         print(f"  [  ok  ] {l.subject:<40} {l.time_slot:<22} {l.status}")
@@ -98,12 +115,13 @@ def _print_report(report: DayReport) -> None:
 def cmd_check(cfg: Config, args: argparse.Namespace) -> int:
     # A login from anywhere (e.g. the web UI) revokes the previous session
     # token, so on 401 we re-login once and retry.
+    day = _resolve_day(args)
     for attempt in (1, 2):
         session = _get_session(cfg, force_login=args.force_login, otp=args.otp,
                                verbose=args.verbose)
         client = ApiClient(cfg.api_base, session.headers)
         try:
-            report = fetch_day_report(client, cfg, date.today(),
+            report = fetch_day_report(client, cfg, day,
                                       dump=args.dump, verbose=args.verbose)
             break
         except UnauthorizedError as e:
@@ -170,7 +188,7 @@ def cmd_today(cfg: Config, args: argparse.Namespace) -> int:
     if not session:
         print("No cached session — run 'check' or 'verify-login' first.")
         return EXIT_OK
-    report = fetch_day_report(ApiClient(cfg.api_base, session.headers), cfg, date.today())
+    report = fetch_day_report(ApiClient(cfg.api_base, session.headers), cfg, _resolve_day(args))
     for l in sorted(report.known + report.unmarked, key=lambda x: x.time_slot):
         mark = "ABSENT" if l.is_absent else ("ok" if l.status else "??")
         print(f"[{mark:>6}] {l.subject:<40} {l.time_slot:<22} {l.status}")
@@ -211,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "watch":
             return cmd_watch(cfg, args)
         return cmd_today(cfg, args)  # today
-    except (AuthError, EmailReadError, TimeoutError, ApiError) as e:
+    except (AuthError, EmailReadError, TimeoutError, ApiError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return EXIT_ERROR
 
