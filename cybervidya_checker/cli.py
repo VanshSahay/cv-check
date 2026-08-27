@@ -9,6 +9,7 @@ Usage:
   cv-check check --date 2026-08-27
   cv-check verify-login       # just test auth, print session info
   cv-check today              # cached session only (no login)
+  cv-check total              # overall attendance per subject (cached session)
   cv-check watch              # background watcher (see scripts/install_watch_launchd.sh)
 
 Exit codes: 0 = ok, 1 = error, 2 = marked absent today (for scripting).
@@ -24,7 +25,7 @@ from datetime import date, timedelta
 
 from . import __version__
 from .api import ApiClient, ApiError, UnauthorizedError
-from .attendance import DayReport, fetch_day_report, unseen_absences
+from .attendance import DayReport, fetch_attendance_totals, fetch_day_report, unseen_absences
 from .auth import AuthError, drop_cached_session, load_cached_session, login, save_cached_session
 from .config import Config, ConfigError
 from .email_reader import EmailReadError, setup_gmail_oauth
@@ -37,7 +38,7 @@ EXIT_ERROR = 1
 EXIT_ABSENT = 2
 
 # Commands that talk to the API at all (vs. setup-gmail, which doesn't need credentials).
-API_COMMANDS = ("check", "verify-login", "today", "watch")
+API_COMMANDS = ("check", "verify-login", "today", "total", "watch")
 
 
 def _setup_logging(verbose: bool) -> None:
@@ -55,7 +56,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         prog="cv-check",
         description="CyberVidya (KIET) attendance checker — flags days you're marked absent.",
     )
-    ap.add_argument("command", choices=["check", "verify-login", "today", "setup-gmail", "watch"])
+    ap.add_argument("command", choices=["check", "verify-login", "today", "total", "setup-gmail", "watch"])
     ap.add_argument("--config", help="path to config.json")
     ap.add_argument("--verbose", "-v", action="store_true", help="log diagnostics")
     ap.add_argument("--dump", action="store_true", help="save raw API responses (dump_*.json)")
@@ -195,6 +196,33 @@ def cmd_today(cfg: Config, args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_total(cfg: Config, args: argparse.Namespace) -> int:
+    """Overall attendance per subject for the semester so far (cached session).
+
+    Totals come from the same percentage endpoint the day report uses — it
+    returns every lecture the portal has on record per course component —
+    summed across all components, so no extra API surface is needed.
+    """
+    session = load_cached_session(cfg.cache_path())
+    if not session:
+        print("No cached session — run 'check' or 'verify-login' first.")
+        return EXIT_OK
+    totals = fetch_attendance_totals(ApiClient(cfg.api_base, session.headers), cfg,
+                                     dump=args.dump)
+    print(f"Attendance across {len(totals)} subjects:")
+    present = sum(t.present for t in totals)
+    marked = sum(t.marked for t in totals)
+    for t in totals:
+        pct = f"{t.percent:.1f}%" if t.percent is not None else "no lectures marked yet"
+        risk = "  ⚠️ below 75%" if t.percent is not None and t.percent < 75 else ""
+        print(f"  {t.course_code:<9} {t.course_name:<42} "
+              f"{t.present:>3}/{t.marked:<3} ({pct}){risk}")
+    if marked:
+        print(f"Overall: {present}/{marked} lectures present "
+              f"({100.0 * present / marked:.1f}%)")
+    return EXIT_OK
+
+
 def cmd_verify_login(cfg: Config, args: argparse.Namespace) -> int:
     session = login(cfg, code=args.otp, verbose=args.verbose)
     save_cached_session(session)
@@ -228,6 +256,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_check(cfg, args)
         if args.command == "watch":
             return cmd_watch(cfg, args)
+        if args.command == "total":
+            return cmd_total(cfg, args)
         return cmd_today(cfg, args)  # today
     except (AuthError, EmailReadError, TimeoutError, ApiError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)

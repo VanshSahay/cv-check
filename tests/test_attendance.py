@@ -11,6 +11,7 @@ from cybervidya_checker.attendance import (
     DayReport,
     Lecture,
     _norm_time,
+    fetch_attendance_totals,
     fetch_day_report,
     parse_calendar,
     unseen_absences,
@@ -155,6 +156,48 @@ def test_day_report_absent_flags():
     assert len(report.absent) == 1
     assert report.absent[0].is_absent
     assert report.absent[0].subject == "Software Engineering and Design Principles (CS311L)"
+
+
+# A full-semester lecture list for one component — the shape the percentage
+# endpoint returns, covering multiple dates (what `cv-check total` sums).
+PERCENTAGE_SEMESTER = {
+    "data": [
+        {"courseName": "IT317E-DevOps Engineering",
+         "lectureList": [
+             {"planLecDate": "2026-08-19", "timeSlot": "09:10 AM - 10:00 AM",
+              "attendance": "PRESENT"},
+             {"planLecDate": "2026-08-20", "timeSlot": "10:50 AM - 11:40 AM",
+              "attendance": "PRESENT"},
+             {"planLecDate": "2026-08-21", "timeSlot": "10:50 AM - 11:40 AM",
+              "attendance": "PRESENT"},
+             {"planLecDate": "2026-08-24", "timeSlot": "09:10 AM - 10:00 AM",
+              "attendance": "ABSENT"},
+             {"planLecDate": "2026-08-25", "timeSlot": "10:50 AM - 11:40 AM",
+              "attendance": ""},  # scheduled, not marked yet
+         ]}
+    ]
+}
+
+
+def test_fetch_attendance_totals_sums_all_dates():
+    cfg = type("Cfg", (), {"student_id": 2483})()
+    totals = fetch_attendance_totals(
+        StubClient(ONE_COURSE, {649: PERCENTAGE_SEMESTER}, CALENDAR), cfg
+    )
+    assert len(totals) == 1
+    t = totals[0]
+    assert t.course_code == "IT317E"
+    assert t.present == 3 and t.absent == 1 and t.unmarked == 1
+    assert t.marked == 4
+    assert t.percent == 75.0  # 3/4 marked present
+
+
+def test_fetch_attendance_totals_unmarked_only_has_no_percent():
+    cfg = type("Cfg", (), {"student_id": 2483})()
+    totals = fetch_attendance_totals(StubClient(ONE_COURSE, {}, CALENDAR), cfg)
+    assert len(totals) == 1
+    assert totals[0].marked == 0
+    assert totals[0].percent is None
 
 
 def test_unseen_absences_reports_each_absence_once():

@@ -65,6 +65,28 @@ class DayReport:
         return not self.known and not self.unmarked
 
 
+@dataclass
+class SubjectTotal:
+    """Total marked attendance for one course (all components summed)."""
+
+    course_code: str
+    course_name: str
+    present: int = 0
+    absent: int = 0
+    unmarked: int = 0
+
+    @property
+    def marked(self) -> int:
+        return self.present + self.absent
+
+    @property
+    def percent(self) -> float | None:
+        """Share of marked lectures present, or None if nothing is marked yet."""
+        if not self.marked:
+            return None
+        return 100.0 * self.present / self.marked
+
+
 # ---------------------------------------------------------------- fetching
 
 def week_range(today: date) -> tuple[str, str]:
@@ -141,6 +163,34 @@ def fetch_component_lectures(
                 )
             )
     return lectures
+
+
+def fetch_attendance_totals(
+    client: ApiClient, cfg, dump: bool = False
+) -> list[SubjectTotal]:
+    """Total attendance per course across all components and all dates.
+
+    The percentage endpoint returns every lecture the portal has on record
+    per component, so totals come straight from the same payload the day
+    report enriches from — no extra API surface.
+    """
+    totals: dict[str, SubjectTotal] = {}
+    for course in fetch_components(client, dump=dump):
+        code = str(course["courseCode"])
+        total = totals.setdefault(code, SubjectTotal(code, str(course["courseName"])))
+        for comp in course["components"]:
+            for l in fetch_component_lectures(
+                client, cfg.student_id, course["courseId"],
+                comp["courseComponentId"], dump=dump,
+            ):
+                if l.is_absent:
+                    total.absent += 1
+                elif l.status.strip():
+                    total.present += 1
+                else:
+                    total.unmarked += 1
+    # subjects at risk first (percent ascending, unmarked-last)
+    return sorted(totals.values(), key=lambda t: (t.percent is None, t.percent or 0.0))
 
 
 # ---------------------------------------------------------------- parsing
